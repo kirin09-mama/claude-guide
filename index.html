@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChatGPTからClaudeへ 引っ越しガイド</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FBF7F0;      /* 白に近い生成り */
+    --card:#FFFFFF;
+    --cream:#F6EFE6;   /* 生成り */
+    --text:#7A5A4C;    /* こげ茶 */
+    --coral:#E9998D;   /* コーラル */
+    --coral-soft:#F8DDD8;
+    --line:#EADFD3;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic",sans-serif;
+    font-weight:500;font-size:16px;line-height:1.9;letter-spacing:.02em;
+  }
+  .wrap{max-width:560px;margin:0 auto;padding:0 18px 48px}
+  p{margin:0 0 1em}
+  b,strong{font-weight:700}
+  .mark{background:linear-gradient(transparent 62%,var(--coral-soft) 62%);font-weight:700}
+
+  /* ヒーロー */
+  .hero{text-align:center;padding:40px 6px 26px}
+  .hero .tag{display:inline-block;font-size:13px;font-weight:700;color:#fff;background:var(--coral);
+    border-radius:999px;padding:3px 14px;margin-bottom:14px}
+  .hero h1{font-size:27px;line-height:1.45;font-weight:900;margin:0 0 12px}
+  .hero h1 .small{display:block;font-size:17px;font-weight:700}
+  .hero .sub{font-size:15px;margin:0;padding:10px 12px;border-top:2px dashed var(--line);border-bottom:2px dashed var(--line)}
+  .giraffe{font-size:44px;line-height:1;margin-top:18px}
+
+  /* カード */
+  .card{background:var(--card);border-radius:20px;padding:24px 20px;margin:0 0 20px;
+    box-shadow:0 2px 0 var(--line)}
+  .card h2{font-size:20px;line-height:1.5;font-weight:900;margin:0 0 14px;display:flex;align-items:center;gap:10px}
+  .num{flex:none;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;
+    background:var(--text);color:#fff;font-size:12px;font-weight:900;line-height:1.1;text-align:center}
+  .num.big{width:44px;height:44px;font-size:11px}
+  .label{display:inline-block;font-size:13px;font-weight:700;color:var(--coral);border:1.5px solid var(--coral);
+    border-radius:999px;padding:0 10px;margin:6px 0 8px}
+
+  /* あいさつ */
+  .hello .name{font-size:19px;font-weight:900;margin-bottom:6px}
+  .hello .me{background:var(--cream);border-radius:14px;padding:14px 16px;margin:14px 0 16px}
+  .hello .me p:last-child{margin:0}
+
+  /* PR・セミナー */
+  .pr{font-size:12px;opacity:.85;margin:0 0 8px}
+  .seminar{background:var(--cream);border-radius:20px;padding:20px;margin:0 0 20px}
+  .seminar p{margin:0 0 .6em}
+  .banner-slot{display:flex;align-items:center;justify-content:center;text-align:center;
+    aspect-ratio:16/9;border:2px dashed var(--coral);border-radius:14px;background:#fff;
+    font-size:14px;font-weight:700;color:var(--coral);margin-top:12px;padding:12px}
+  .banner{display:block;margin-top:14px}
+  .banner img{display:block;width:100%;height:auto;border-radius:14px}
+  .btn{display:block;text-align:center;text-decoration:none;font-weight:900;font-size:17px;
+    border-radius:999px;padding:15px 18px;margin:16px 0 4px;box-shadow:0 4px 0 rgba(122,90,76,.25)}
+  .btn:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(122,90,76,.25)}
+  .btn-coral{background:var(--coral);color:#fff}
+  .btn-brown{background:var(--text);color:#fff}
+  .btn .s{display:block;font-size:12px;font-weight:700;opacity:.9}
+  .btn.placeholder{opacity:.55;pointer-events:none}
+
+  /* 知っておくこと */
+  .know{list-style:none;margin:0;padding:0}
+  .know li{border-radius:14px;padding:12px 14px;margin-bottom:10px;background:var(--cream)}
+  .know .k{display:block;font-weight:900;font-size:14px}
+  .know .ok .k{color:var(--text)}
+  .know .ng .k{color:var(--coral)}
+  .know ul{margin:4px 0 0;padding-left:1.2em}
+
+  /* 全体の流れ */
+  .flow{list-style:none;margin:0;padding:0}
+  .flow li{display:flex;gap:12px;align-items:center;background:var(--cream);border-radius:14px;padding:12px 14px;position:relative}
+  .flow li + li{margin-top:26px}
+  .flow li + li::before{content:"";position:absolute;top:-21px;left:50%;margin-left:-8px;
+    border:8px solid transparent;border-top:11px solid var(--coral)}
+  .flow p{margin:0;line-height:1.6}
+
+  /* 手順 */
+  ol.steps{margin:0 0 14px;padding:0;list-style:none;counter-reset:s}
+  ol.steps li{counter-increment:s;position:relative;padding:0 0 0 36px;margin-bottom:10px}
+  ol.steps li::before{content:counter(s);position:absolute;left:0;top:3px;width:25px;height:25px;border-radius:50%;
+    background:var(--coral);color:#fff;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center}
+  .hint{background:var(--cream);border-radius:14px;padding:12px 14px;font-size:15px;margin:12px 0 0}
+
+  /* チェック */
+  .checks{list-style:none;margin:0;padding:0}
+  .checks label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:8px 0;border-bottom:1px dashed var(--line)}
+  .checks li:last-child label{border-bottom:0}
+  .checks input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;margin:4px 0 0;
+    border:2px solid var(--text);border-radius:7px;background:#fff;display:grid;place-content:center}
+  .checks input::after{content:"";width:12px;height:7px;border:3px solid #fff;border-top:0;border-right:0;
+    transform:rotate(-45deg) translate(1px,-1px);opacity:0}
+  .checks input:checked{background:var(--coral);border-color:var(--coral)}
+  .checks input:checked::after{opacity:1}
+  .checks input:checked + span{opacity:.6;text-decoration:line-through;text-decoration-color:var(--coral)}
+  .checkbox-title{font-size:14px;font-weight:900;margin:16px 0 0}
+
+  /* 注意 */
+  .care{border:2px solid var(--coral);background:#fff}
+  .care ul{margin:0;padding-left:1.2em}
+  .care li{margin-bottom:8px}
+
+  .done{text-align:center;font-weight:700;margin:16px 0 0}
+  .today .note{text-align:center;margin:14px 0 0;font-weight:700}
+
+  /* おわりに */
+  .end{text-align:center}
+  .end .profile{white-space:pre-line;background:var(--cream);border-radius:14px;padding:16px 8px;margin:14px 0 0;font-weight:700;font-size:14px;letter-spacing:0}
+  footer{text-align:center;font-size:12px;opacity:.75;margin-top:28px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 1. はじめに -->
+  <header class="hero">
+    <span class="tag">コメントしてくれた方へ🦒</span>
+    <h1><span class="small">ChatGPTからClaudeへ</span>引っ越しガイド✨</h1>
+    <p class="sub">「あなたのこと」を、<br>もう一度説明しなくていい3ステップ</p>
+    <div class="giraffe" aria-hidden="true">🦒</div>
+  </header>
+
+  <section class="card hello">
+    <p class="name">こんにちは、きりんです🦒</p>
+    <p>コメントしてくださって、ありがとうございます😊</p>
+
+    <div class="me">
+      <p>私はいま子育て中で、これから出産と育休も控えています。<br>
+      育休に入ったら収入が減るのが、正直とても不安で…。<br>
+      だからこそ、日常生活から仕事の資料まで、AIにお願いしながら勉強している最中です。</p>
+    </div>
+
+    <p>同じように、子育てをしながら<br>
+    「これからのお金のこと、どうしよう」と気になっている方もいるかもしれません。<br>
+    一緒に、できることから少しずつ始めていけたらうれしいです✨</p>
+
+    <p>ChatGPTにたくさん話してきた「自分のこと」。<br>
+    Claudeに乗り換えたら、またイチから説明しなきゃ…と思うと、ちょっと気が重くなりますよね。</p>
+
+    <p>でも、安心してください☺️<br>
+    このページの通りに<span class="mark">「コピーして、貼るだけ」</span>で引き継げます。<br>
+    AIにくわしくなくても大丈夫です。<br>
+    家事や育児の合間に、ゆっくり進めてみてくださいね✨</p>
+  </section>
+
+  <!-- 案内① -->
+  <aside class="seminar" aria-label="セミナーのご案内">
+    <p class="pr">※このページには PR（アフィリエイトリンク）が含まれます。</p>
+    <p><b>AIとインスタのことを、もっと知りたい方へ。</b><br>
+    いま、無料で見られるセミナーがあります😊<br>
+    登録してから3日間だけ見られるそうです。<br>
+    気になったら、まずはのぞいてみてくださいね。</p>
+    <a class="banner" href="https://utage-system.com/p/ibkX37OgnwcN/TEDdpkx2oS6E" target="_blank" rel="noopener sponsored"><img src="seminar-banner.webp" alt="AI×インスタ 完全実演セミナーの案内" width="1672" height="941"></a>
+    <a class="btn btn-coral" href="https://utage-system.com/p/ibkX37OgnwcN/TEDdpkx2oS6E" target="_blank" rel="noopener sponsored">セミナーをのぞいてみる<span class="s">タップすると、案内のページが開きます</span></a>
+  </aside>
+
+  <!-- 2. 知っておくこと -->
+  <section class="card">
+    <h2>引っ越しの前に<br>知っておくこと</h2>
+    <p>はじめる前に、これだけ知っておくと安心です😊</p>
+    <ul class="know">
+      <li class="ok"><span class="k">◎ 引き継げるもの</span>ChatGPTが覚えている「あなたの情報」（メモリ）</li>
+      <li class="ng"><span class="k">△ 引き継げないもの</span>これまでの会話が、全部そのまま移るわけではありません</li>
+      <li><span class="k">用意するもの</span>
+        <ul>
+          <li>ChatGPTにログインできる状態</li>
+          <li>Claudeにログインできる状態</li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+
+  <!-- 3. 全体の流れ -->
+  <section class="card">
+    <h2>全体の流れ</h2>
+    <p>やることは、たった3つです✨</p>
+    <ol class="flow">
+      <li><span class="num big">STEP<br>1</span><p>URLを開いて、お願いの文章をコピー</p></li>
+      <li><span class="num big">STEP<br>2</span><p>ChatGPTに貼り付けて、出てきた文章をコピー</p></li>
+      <li><span class="num big">STEP<br>3</span><p>Claudeの「メモリをインポート」に貼り付けて追加</p></li>
+    </ol>
+  </section>
+
+  <!-- 4. STEP 1 -->
+  <section class="card" id="step1">
+    <h2><span class="num big">STEP<br>1</span>お願いの文章を<br>コピーする</h2>
+    <span class="label">やること</span>
+    <ol class="steps">
+      <li>下のボタンから、claude.com/import-memory を開く</li>
+      <li>ページにあるプロンプト（お願いの文章）をコピーする</li>
+    </ol>
+    <a class="btn btn-coral" href="https://claude.com/import-memory" target="_blank" rel="noopener">ページを開く<span class="s">claude.com/import-memory</span></a>
+    <p class="hint">お願いの文章は、自分で考えなくて大丈夫です。コピーするだけでOKですよ☺️</p>
+    <p class="checkbox-title">できたかチェック</p>
+    <ul class="checks">
+      <li><label><input type="checkbox" data-key="s1"><span>お願いの文章をコピーできた</span></label></li>
+    </ul>
+  </section>
+
+  <!-- 5. STEP 2 -->
+  <section class="card" id="step2">
+    <h2><span class="num big">STEP<br>2</span>ChatGPTに<br>貼り付ける</h2>
+    <span class="label">やること</span>
+    <ol class="steps">
+      <li>ChatGPTを開く</li>
+      <li>コピーした文章を貼り付けて、送る</li>
+      <li>ChatGPTが、覚えているあなたの情報を文章で出してくれる</li>
+      <li>出てきた文章をコピーする</li>
+    </ol>
+    <p class="hint">「こんなことまで覚えてくれていたんだ」と思う内容が出てくるかもしれません😊</p>
+    <p class="checkbox-title">できたかチェック</p>
+    <ul class="checks">
+      <li><label><input type="checkbox" data-key="s2a"><span>ChatGPTから、あなたの情報の文章が出てきた</span></label></li>
+      <li><label><input type="checkbox" data-key="s2b"><span>その文章をコピーできた</span></label></li>
+    </ul>
+  </section>
+
+  <!-- 6. ひと呼吸 -->
+  <section class="card care">
+    <h2>貼り付ける前に、<br>ひと呼吸☕</h2>
+    <p><b>ここだけは確認してくださいね</b></p>
+    <ul>
+      <li>出てきた文章を、一度ざっと読んでみてください</li>
+      <li><span class="mark">子どもの名前・園や学校の名前・住んでいる地域</span>など、Claudeに渡したくない内容は、消してから貼り付けて大丈夫です</li>
+      <li>画面の見た目やボタンの名前は、変わることがあります。違っていても、あわてなくて大丈夫です</li>
+    </ul>
+  </section>
+
+  <!-- 7. STEP 3 -->
+  <section class="card" id="step3">
+    <h2><span class="num big">STEP<br>3</span>Claudeに貼り付けて<br>追加する</h2>
+    <p>いよいよ最後のステップです✨</p>
+    <span class="label">やること</span>
+    <ol class="steps">
+      <li>Claudeの設定を開く</li>
+      <li>「メモリ」から、インポートの画面を開く</li>
+      <li>STEP 2でコピーした文章を貼り付けて、「メモリに追加」を押す</li>
+    </ol>
+    <p class="checkbox-title">できたかチェック</p>
+    <ul class="checks">
+      <li><label><input type="checkbox" data-key="s3"><span>貼り付けて、追加できた</span></label></li>
+    </ul>
+    <p class="done">ここまでできたら、引っ越しは完了です。<br>おつかれさまでした😊</p>
+  </section>
+
+  <!-- 8. 今日これだけは -->
+  <section class="card today">
+    <h2>今日これだけは</h2>
+    <ul class="checks">
+      <li><label><input type="checkbox" data-key="t1"><span>claude.com/import-memory を開いた</span></label></li>
+      <li><label><input type="checkbox" data-key="t2"><span>ChatGPTから、自分の情報の文章を出してもらった</span></label></li>
+      <li><label><input type="checkbox" data-key="t3"><span>渡したくない内容を消して、Claudeに追加した</span></label></li>
+    </ul>
+    <p class="note">一度に全部できなくても大丈夫です。<br>まずはSTEP 1だけでも、できたら十分です🦒✨</p>
+  </section>
+
+  <!-- 9. 次に考えたいこと＋案内② -->
+  <section class="card">
+    <h2>引っ越しができたら、<br>次に考えたいこと</h2>
+    <p>Claudeが「あなたのこと」を覚えてくれたら、<br>
+    毎日の家事や育児、発信の作業も、もっと気軽に頼めるようになります✨</p>
+  </section>
+
+  <aside class="seminar" aria-label="セミナーのご案内">
+    <p class="pr">※ここから先は PR（アフィリエイトリンク）が含まれます。</p>
+    <p>AIをインスタの発信にどう使うかは、無料のセミナーで見ることができます。<br>
+    登録してから3日間だけ見られるそうです。<br>
+    自分に合いそうか、まずはのぞいて確かめてみてくださいね☺️</p>
+    <a class="banner" href="https://utage-system.com/p/ibkX37OgnwcN/TEDdpkx2oS6E" target="_blank" rel="noopener sponsored"><img src="seminar-banner.webp" alt="AI×インスタ 完全実演セミナーの案内" width="1672" height="941"></a>
+    <a class="btn btn-coral" href="https://utage-system.com/p/ibkX37OgnwcN/TEDdpkx2oS6E" target="_blank" rel="noopener sponsored">LINEで参加する<span class="s">タップすると、案内のページが開きます</span></a>
+  </aside>
+
+  <!-- 10. おわりに -->
+  <section class="card end">
+    <h2 style="justify-content:center">おわりに</h2>
+    <p>最後まで読んでくださって、<br>ありがとうございます。</p>
+    <p class="profile">日常生活から仕事の資料
+あらゆることをAIに外注している私が
+オススメのAIや方法などシェアしていくよ！
+
+最新のAI情報を逃したくない人は
+ぜひフォローして一緒にAIアップデート✊✨</p>
+    <a class="btn btn-brown" href="https://www.instagram.com/kirin09_mama/" target="_blank" rel="noopener">インスタをフォローする<span class="s">@kirin09_mama</span></a>
+  </section>
+
+  <footer>🦒 きりん</footer>
+</div>
+
+<script>
+  // チェックした状態を、この端末に覚えておく
+  document.querySelectorAll('.checks input').forEach(function(box){
+    var key = 'kirin-move-' + box.dataset.key;
+    try { box.checked = localStorage.getItem(key) === '1'; } catch(e){}
+    box.addEventListener('change', function(){
+      try { localStorage.setItem(key, box.checked ? '1' : '0'); } catch(e){}
+    });
+  });
+</script>
+</body>
+</html>
