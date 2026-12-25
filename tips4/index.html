@@ -171,7 +171,7 @@
     <h2>はじめる前に<br>知っておくこと</h2>
     <ul class="know">
       <li class="ok"><span class="k">◎ 使う場所</span>「Claude Code（クロードコード）」で使う頼み方です。パソコンのClaudeアプリなら、「Code」タブの入力欄に貼ります。スマホのClaudeアプリの「Code」からも使えますが、はじめはパソコンがおすすめです</li>
-      <li class="ng"><span class="k">△ 気をつけること</span>Claude Codeを使うには、<strong>Claudeの有料プラン（Proなど）が必要</strong>です。無料プランでは使えません。いつものチャット画面とは、別の場所です</li>
+      <li class="ng"><span class="k">△ 気をつけること</span>Claude Codeを使うには、<strong>Claudeの有料プラン（Proなど）が必要</strong>です。無料プランでは使えません。いつものチャット画面とは、別の場所です<br><a href="#free" style="font-weight:700;color:var(--text)">無料の方は、チャットで試せる言い方へ ↓</a></li>
     </ul>
   </section>
 
@@ -252,6 +252,53 @@
     </ul>
   </section>
 
+  <section class="card" id="free">
+    <h2>無料のチャットで<br>試したい方へ</h2>
+    <p>チャットは「相談にのってくれる先生」、Claude Codeは「パソコンの中で作業してくれる助っ人」です。<br>
+    さっきの4つは助っ人に送る合図なので、先生に送っても同じようには動きません。</p>
+    <p>でも、<span class="mark">ふつうの言葉で頼めば、似たことができます</span>😊<br>
+    いつものチャットに、そのまま貼ってみてくださいね。</p>
+    <span class="label">「ultrathink」の代わり</span>
+    <p>「急がなくていいよ」と、考える順番を伝えます。</p>
+    <pre class="copy" id="f1">すぐに答えを出さず、じっくり考えてください。
+仕事から帰って寝かしつけまでの流れを見直したいです。
+今の流れは、（ここに書く）です。
+まず、時間がかかっている所を見つけてください。
+次に、10分でもゆっくりできる時間を作る案を3つ出して、いい所と困る所を比べてください。
+最後に、いちばんおすすめを1つ選んでください。</pre>
+    <button class="btn btn-coral" type="button" data-copy="f1">文章をコピーする</button>
+    <span class="label">「/goal」の代わり</span>
+    <p>「完成の条件」を先に伝えて、最後に自分で見直してもらいます。</p>
+    <pre class="copy" id="f2">来週の平日5日分の夕食の献立表と、買い物リストを作ってください。
+【完成の条件】
+・5日分そろっている
+・1食30分以内で作れる
+・買い物リストに、献立の材料が全部入っている
+できあがったら、条件を1つずつ確認して、足りない所は直してから見せてください。</pre>
+    <button class="btn btn-coral" type="button" data-copy="f2">文章をコピーする</button>
+    <span class="label">「3人のAI」の代わり</span>
+    <p>1人のAIに、3つの役を順番にやってもらいます。</p>
+    <pre class="copy" id="f3">この文章を、3つの役になって1人ずつ順番にチェックしてください。
+1人目：誤字脱字と、日付や数字のミスを見る人
+2人目：初めて読む人
+3人目：失礼な言い方や、誤解されそうな所を見る人
+最後に、直したほうがいい所を大事な順にまとめてください。
+
+（ここに文章を貼る）</pre>
+    <button class="btn btn-coral" type="button" data-copy="f3">文章をコピーする</button>
+    <span class="label">「/init」の代わり</span>
+    <p>Claudeの設定にある「指示」に、1回だけ書いておきます。新しいチャットでも、毎回同じ説明をしなくてよくなります。</p>
+    <pre class="copy" id="f4">・専門用語はなるべく使わず、やさしい日本語で説明してください
+・答えは、大事なことから先に書いてください
+・分からないことは、想像で書かずに質問してください</pre>
+    <button class="btn btn-coral" type="button" data-copy="f4">文章をコピーする</button>
+    <ul class="tips">
+      <li>「指示」の場所：左下の自分のマーク →「設定」→「あなたのClaude」→「指示」（画面によって名前が少し違うことがあります）</li>
+      <li>表やリストがほしいときは「Excelのファイルにして」と足すと、ファイルで受け取れます。Claudeに入っている「スキル」という機能が、自動で手伝ってくれます</li>
+      <li>まったく同じ動きではありません。無料プランは、使える回数も少なめです</li>
+    </ul>
+  </section>
+
   <section class="card care">
     <h2>貼り付ける前に、<br>ひと呼吸☕</h2>
     <ul>
@@ -265,7 +312,7 @@
     <h2>今日これだけは</h2>
     <ul class="checks">
       <li><label><input type="checkbox" data-key="t1"><span>試したいものを1つ選んだ</span></label></li>
-      <li><label><input type="checkbox" data-key="t2"><span>文章をコピーして、Claude Codeに貼った</span></label></li>
+      <li><label><input type="checkbox" data-key="t2"><span>文章をコピーして、Claudeに貼った</span></label></li>
       <li><label><input type="checkbox" data-key="t3"><span>返ってきた答えに、ひとこと返してみた</span></label></li>
     </ul>
     <p class="note">一度に全部できなくても大丈夫です。<br>1つ試せたら、もう十分です🦒✨</p>
